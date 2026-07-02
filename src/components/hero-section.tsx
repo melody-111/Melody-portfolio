@@ -34,7 +34,7 @@ export function HeroSection() {
           className="max-w-sm"
         >
           <p className="text-[#a1a1aa] text-sm uppercase tracking-widest leading-relaxed font-medium">
-            Creative Developer & <br /> Systems Architect based <br /> in India.
+            Front-end, Prompt Engineering, <br /> Context Engineering, <br /> and System Design <br /> based in India.
           </p>
         </motion.div>
         
@@ -74,21 +74,7 @@ export function HeroSection() {
         </h1>
       </motion.div>
 
-      {/* Floating Image */}
-      <motion.div 
-        initial={{ opacity: 0, scale: 0.9, rotate: -5 }}
-        animate={{ opacity: 1, scale: 1, rotate: 0 }}
-        transition={{ duration: 1.5, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute top-1/4 right-[10%] md:right-[20%] z-20 w-48 md:w-72 aspect-[3/4] overflow-hidden rounded-sm"
-        data-magnetic
-      >
-        <div className="absolute inset-0 bg-black/20 z-10 group-hover:opacity-0 transition-opacity" />
-        <img 
-          src="https://github.com/melody-111.png" 
-          alt="Sudhanshu Sonkar"
-          className="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-700 hover:scale-105"
-        />
-      </motion.div>
+
 
       {/* Bottom Section */}
       <div className="container mx-auto px-4 md:px-8 relative z-10 flex justify-between items-end pb-8">

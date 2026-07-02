@@ -42,9 +42,29 @@ export function AboutSection() {
             style={{ y }}
             className="max-w-4xl"
           >
-            <h3 className="text-3xl md:text-5xl lg:text-6xl font-heading font-bold leading-tight tracking-tight mb-12">
-              I am an entrepreneur and software architect building digital experiences that live at the intersection of <span className="text-[#a1a1aa] italic font-serif">design</span> and <span className="text-[#a1a1aa] italic font-serif">technology</span>.
-            </h3>
+            <motion.h3 
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={{
+                visible: { transition: { staggerChildren: 0.05 } },
+                hidden: {}
+              }}
+              className="text-3xl md:text-5xl lg:text-6xl font-heading font-bold leading-tight tracking-tight mb-12 flex flex-wrap gap-x-3 gap-y-2"
+            >
+              {"I am an entrepreneur and software architect building digital experiences that live at the intersection of design and technology.".split(" ").map((word, i) => (
+                <motion.span 
+                  key={i}
+                  variants={{
+                    hidden: { opacity: 0, y: 20 },
+                    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
+                  }}
+                  className={word === "design" || word === "technology." ? "text-[#a1a1aa] italic font-serif" : ""}
+                >
+                  {word}
+                </motion.span>
+              ))}
+            </motion.h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-20 border-t border-[#e4e4e7] pt-12">
               <div>

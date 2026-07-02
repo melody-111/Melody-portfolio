@@ -8,113 +8,125 @@ import { FaGithub } from "react-icons/fa";
 const PROJECTS = [
   {
     id: 1,
-    title: "AI Lead Gen & Calling Agent",
-    description: "An autonomous AI system for MNCs that generates leads, acts as an automated calling agent, and seamlessly schedules meetings via calendar integration.",
-    image: "/ai_calling_agent.png",
-    tags: ["OpenAI", "Python", "Twilio", "Next.js", "Calendly API"],
+    title: "AI Calling Agent",
+    description: "An autonomous AI system for MNCs that acts as an automated calling agent, and seamlessly schedules meetings via calendar integration.",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=2000",
+    tags: ["OpenAI", "Python", "Twilio", "Next.js"],
     github: "https://github.com/melody-111",
     live: "#",
     year: "2026"
   },
   {
     id: 2,
-    title: "Enterprise DevOps Pipeline",
-    description: "A fully automated CI/CD pipeline and cloud architecture designed for high availability, zero-downtime deployments, and robust security across AWS.",
-    image: "/devops_pipeline.png",
-    tags: ["AWS", "Docker", "Kubernetes", "Terraform", "GitHub Actions"],
+    title: "AI Lead Generation & Automation",
+    description: "Autonomous workflows that scrape data and generate high-quality leads using custom LLM agents and CRM integrations.",
+    image: "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&q=80&w=2000",
+    tags: ["AI Agents", "Automations", "Node.js", "CRM"],
     github: "https://github.com/melody-111",
     live: "#",
     year: "2025"
+  },
+  {
+    id: 3,
+    title: "Business Reach Out",
+    description: "A specialized platform for automating business outreach, streamlining communication, and securing B2B deals efficiently.",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=2000",
+    tags: ["React", "TypeScript", "Marketing API"],
+    github: "https://github.com/melody-111",
+    live: "#",
+    year: "2024"
+  },
+  {
+    id: 4,
+    title: "Open Source GitHub Projects",
+    description: "A collection of libraries, boilerplate templates, and small utility scripts contributed to the open-source community.",
+    image: "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&q=80&w=2000",
+    tags: ["Open Source", "Next.js", "Tailwind"],
+    github: "https://github.com/melody-111",
+    live: "#",
+    year: "2023"
   }
 ];
 
 function ProjectCard({ project, index }: { project: any; index: number }) {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"]
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
-
   return (
-    <div ref={ref} className="relative w-full py-24 md:py-48 flex flex-col group border-b border-[#27272a]/30">
-      
-      {/* Project Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 md:mb-12 gap-4">
-        <h3 className="text-4xl md:text-7xl lg:text-8xl font-heading font-black tracking-tighter uppercase leading-[0.85] mix-blend-difference z-20">
-          {project.title}
-        </h3>
-        <div className="flex items-center gap-4 text-[#a1a1aa] font-mono text-sm uppercase tracking-widest z-20">
-          <span>{project.year}</span>
-          <div className="w-12 h-[1px] bg-[#27272a]" />
-          <span>0{index + 1}</span>
-        </div>
-      </div>
-
-      {/* Edge-to-Edge Image with Parallax */}
-      <div className="relative w-full aspect-[16/9] md:aspect-[21/9] overflow-hidden bg-[#18181b] z-10" data-magnetic>
-        <motion.div style={{ y }} className="absolute inset-0 scale-[1.2]">
-          <div className="absolute inset-0 bg-black/40 z-10 group-hover:bg-black/10 transition-colors duration-700" />
-          <img 
-            src={project.image} 
-            alt={project.title}
-            className="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transition-all duration-700"
-          />
-        </motion.div>
+    <motion.div 
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.1 }}
+      className="group relative bg-[#18181b] border border-[#27272a] rounded-2xl overflow-hidden hover:border-[#a1a1aa]/50 transition-colors"
+    >
+      {/* Compact Image */}
+      <div className="relative w-full h-48 md:h-64 overflow-hidden bg-black">
+        <div className="absolute inset-0 bg-black/60 group-hover:bg-black/20 transition-colors duration-500 z-10" />
+        <img 
+          src={project.image} 
+          alt={project.title}
+          className="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transform group-hover:scale-105 transition-all duration-700"
+        />
         
-        {/* Hover Reveal Actions */}
-        <div className="absolute inset-0 z-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-black/20 backdrop-blur-sm pointer-events-none">
-          <div className="flex gap-8 pointer-events-auto">
-            <a href={project.github} className="w-24 h-24 rounded-full bg-[#ffffff] text-[#09090b] flex flex-col items-center justify-center hover:scale-110 transition-transform duration-300">
-              <FaGithub className="w-8 h-8 mb-1" />
-              <span className="text-[10px] font-bold uppercase tracking-widest">Source</span>
-            </a>
-            <a href={project.live} className="w-24 h-24 rounded-full bg-[#ffffff] text-[#09090b] flex flex-col items-center justify-center hover:scale-110 transition-transform duration-300">
-              <ExternalLink className="w-8 h-8 mb-1" />
-              <span className="text-[10px] font-bold uppercase tracking-widest">Live</span>
-            </a>
-          </div>
+        {/* Overlay Links */}
+        <div className="absolute inset-0 z-20 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <a href={project.github} className="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+            <FaGithub className="w-5 h-5" />
+          </a>
+          <a href={project.live} className="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center hover:scale-110 transition-transform">
+            <ExternalLink className="w-5 h-5" />
+          </a>
         </div>
       </div>
 
-      {/* Project Details */}
-      <div className="flex flex-col md:flex-row justify-between items-start gap-8 mt-12 z-20">
-        <p className="text-xl md:text-2xl text-[#a1a1aa] max-w-2xl leading-relaxed">
+      {/* Content */}
+      <div className="p-6">
+        <div className="flex justify-between items-start mb-3">
+          <h3 className="text-xl font-bold text-white group-hover:text-gray-300 transition-colors">{project.title}</h3>
+          <span className="text-[10px] font-mono text-gray-500 uppercase tracking-widest bg-black px-2 py-1 rounded">{project.year}</span>
+        </div>
+        <p className="text-sm text-[#a1a1aa] mb-6 line-clamp-2">
           {project.description}
         </p>
-        <ul className="flex flex-wrap gap-2 max-w-md justify-start md:justify-end">
+        <div className="flex flex-wrap gap-2">
           {project.tags.map((tag: string) => (
-            <li key={tag} className="font-mono text-xs font-medium text-[#ffffff] px-4 py-2 border border-[#27272a] rounded-full uppercase tracking-wider hover:bg-[#ffffff] hover:text-[#09090b] transition-colors">
+            <span key={tag} className="px-2 py-1 bg-black border border-[#27272a] text-[10px] font-mono text-gray-300 rounded uppercase">
               {tag}
-            </li>
+            </span>
           ))}
-        </ul>
+        </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
 export function ProjectsSection() {
   return (
     <section id="projects" className="bg-[#09090b] text-white relative">
-      <div className="container mx-auto px-4 md:px-8 py-32">
+      <div className="container mx-auto px-4 md:px-8 py-24">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8 }}
-          className="mb-16"
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mb-12 flex justify-between items-end border-b border-[#27272a] pb-6"
         >
-          <h2 className="text-[10vw] md:text-8xl font-heading font-black tracking-tighter uppercase leading-[0.85] mb-6">
-            Selected <br /> <span className="text-[#a1a1aa]">Works</span>
+          <h2 className="text-5xl md:text-7xl font-heading font-black tracking-tighter uppercase leading-[0.85]">
+            Selected <span className="text-[#a1a1aa]">Works</span>
           </h2>
+          <a href="/projects" className="text-sm font-mono text-gray-400 hover:text-white uppercase tracking-widest hidden md:block">
+            View Archive →
+          </a>
         </motion.div>
 
-        <div className="flex flex-col">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {PROJECTS.map((project, idx) => (
             <ProjectCard key={project.id} project={project} index={idx} />
           ))}
+        </div>
+        
+        <div className="mt-8 text-center md:hidden">
+          <a href="/projects" className="text-sm font-mono text-gray-400 hover:text-white uppercase tracking-widest">
+            View Archive →
+          </a>
         </div>
       </div>
     </section>

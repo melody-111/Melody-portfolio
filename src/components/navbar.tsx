@@ -51,13 +51,13 @@ export function Navbar() {
               <span className="absolute -bottom-2 left-0 w-0 h-[1px] bg-[#ffffff] transition-all group-hover:w-full" />
             </Link>
           ))}
-          <a 
-            href="mailto:sudhanshusonkarsunsor@gmail.com" 
+          <Link 
+            href="/contact" 
             className="text-xs font-bold text-[#09090b] bg-[#ffffff] px-6 py-2.5 rounded-full uppercase tracking-widest hover:bg-[#a1a1aa] transition-colors ml-4"
             data-magnetic
           >
             Let's Talk
-          </a>
+          </Link>
         </nav>
 
         {/* Mobile Nav */}

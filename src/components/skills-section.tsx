@@ -80,11 +80,11 @@ export function SkillsSection() {
               transition={{ duration: 0.6, delay: idx * 0.2 }}
               className="bg-[#121212]/60 backdrop-blur-xl border border-[#262626]/50 rounded-2xl p-8 hover:border-[#262626] transition-all duration-300 group"
             >
-              <div className="flex items-center gap-4 mb-8 border-b border-border/50 pb-4">
+              <div className="flex flex-col items-center gap-4 mb-8 border-b border-border/50 pb-4">
                 <div className="p-3 bg-[#1A1A1A] rounded-lg border border-[#262626] group-hover:border-tech-blue/50 transition-colors">
                   {category.icon}
                 </div>
-                <h3 className="text-xl font-bold text-white tracking-wide">{category.title}</h3>
+                <h3 className="text-xl font-bold text-white tracking-wide text-center">{category.title}</h3>
               </div>
 
               <div className="grid grid-cols-2 gap-4">

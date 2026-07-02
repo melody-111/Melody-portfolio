@@ -5,9 +5,9 @@ import { SplashScreen } from "@/components/splash-screen";
 import { HeroSection } from "@/components/hero-section";
 import { AboutSection } from "@/components/about-section";
 import { SkillsSection } from "@/components/skills-section";
-import { CloudSection } from "@/components/cloud-section";
+
 import { ProjectsSection } from "@/components/projects-section";
-import { VideoSection } from "@/components/video-section";
+
 import { TestimonialSection } from "@/components/testimonial-section";
 import { AiSection } from "@/components/ai-section";
 import { StartupSection } from "@/components/startup-section";
@@ -22,11 +22,9 @@ export default function Home() {
       
       <HeroSection />
       <AboutSection />
-      <VideoSection />
       <ProjectsSection />
       <TestimonialSection />
       <SkillsSection />
-      <CloudSection />
       <AiSection />
       <StartupSection />
       <GithubSection />

@@ -32,40 +32,38 @@ export function SplashScreen({ onComplete }: { onComplete: () => void }) {
       transition={{ duration: 0.8, ease: "easeInOut" }}
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black"
     >
-      {/* Signature SVG Tracing Animation */}
-      <motion.svg
-        width="400"
-        height="120"
-        viewBox="0 0 400 120"
-        className="w-64 md:w-96"
+      {/* Signature Text Animation */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.5, ease: "easeOut" }}
+        className="flex items-center justify-center"
       >
-        <motion.path
-          d="M 50,80 C 50,20 120,20 120,60 C 120,100 80,100 80,60 C 80,20 160,20 160,80 C 160,110 200,110 200,80 C 200,40 250,40 250,80 C 250,110 320,110 320,70"
-          fill="transparent"
-          stroke="white"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 2.5, ease: "easeInOut", delay: 0.2 }}
-        />
-        <motion.text
-          x="180"
-          y="110"
-          fill="white"
-          fontSize="24"
-          fontFamily="inherit"
-          fontWeight="bold"
-          letterSpacing="4"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 2.2 }}
-          className="font-heading uppercase tracking-widest"
-        >
-          Sudhanshu
-        </motion.text>
-      </motion.svg>
+        <svg width="100%" height="200" viewBox="0 0 1000 200" className="max-w-4xl">
+          <motion.text
+            x="50%"
+            y="50%"
+            textAnchor="middle"
+            dominantBaseline="middle"
+            style={{ fontFamily: "'Dancing Script', cursive" }}
+            className="text-7xl md:text-8xl tracking-wider font-bold"
+            fill="transparent"
+            stroke="white"
+            strokeWidth="3"
+            initial={{ strokeDasharray: "1000", strokeDashoffset: "1000", fill: "transparent" }}
+            animate={{ 
+              strokeDashoffset: 0,
+              fill: ["transparent", "transparent", "white"] // fills with white at the end
+            }}
+            transition={{ 
+              strokeDashoffset: { duration: 2.5, ease: "easeInOut" },
+              fill: { duration: 3, ease: "easeIn", times: [0, 0.8, 1] }
+            }}
+          >
+            Sudhanshu Sonkar
+          </motion.text>
+        </svg>
+      </motion.div>
     </motion.div>
   );
 }
