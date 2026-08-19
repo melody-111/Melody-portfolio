@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-[#09090b] text-[#ffffff] pt-32 pb-12 overflow-hidden border-t border-[#27272a]/30">
+    <footer className="bg-transparent text-[#ffffff] pt-32 pb-12 overflow-hidden border-t border-[#27272a]/30">
       <div className="container mx-auto px-4 md:px-8 flex flex-col">
         
         {/* Massive Text */}

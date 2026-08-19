@@ -15,7 +15,7 @@ export function AboutSection() {
   const y = useTransform(scrollYProgress, [0, 1], ["20%", "-20%"]);
 
   return (
-    <section id="about" ref={containerRef} className="py-32 bg-[#ffffff] text-[#09090b] relative overflow-hidden">
+    <section id="about" ref={containerRef} className="py-32 bg-transparent text-[#f4f4f5] relative overflow-hidden">
       
       <div className="container mx-auto px-4 md:px-8 relative z-10 flex flex-col md:flex-row gap-16 md:gap-32">
         {/* Left Column - Heading */}
@@ -69,10 +69,10 @@ export function AboutSection() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-20 border-t border-[#e4e4e7] pt-12">
               <div>
                 <p className="text-xl leading-relaxed font-medium mb-6">
-                  Founder @ Edusync
+                  Software Architect
                 </p>
                 <p className="text-[#71717a] leading-relaxed">
-                  I revolutionized educational data sync by architecting the entire platform's high-availability cloud infrastructure. I believe in building systems from the ground up that are beautiful, scalable, and intuitive.
+                  I specialize in architecting high-availability cloud infrastructure and designing systems from the ground up that are beautiful, scalable, and intuitive.
                 </p>
               </div>
               
@@ -81,7 +81,7 @@ export function AboutSection() {
                   Creative Developer
                 </p>
                 <p className="text-[#71717a] leading-relaxed">
-                  Beyond my startup, I craft production-ready systems, from enterprise DevOps pipelines to AI-driven calling agents. Every line of code is written with purpose and aesthetics in mind.
+                  I craft production-ready systems, from enterprise DevOps pipelines to AI-driven calling agents. Every line of code is written with purpose and aesthetics in mind.
                 </p>
               </div>
             </div>

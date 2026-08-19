@@ -18,7 +18,7 @@ const TESTIMONIALS = [
   },
   {
     id: 3,
-    quote: "Edusync's infrastructure handles our massive data loads effortlessly. Sudhanshu builds systems that are truly scalable from day one.",
+    quote: "The cloud infrastructure handles our massive data loads effortlessly. Sudhanshu builds systems that are truly scalable from day one.",
     author: "Startup Partner",
     role: "Co-Founder"
   }
@@ -26,7 +26,7 @@ const TESTIMONIALS = [
 
 export function TestimonialSection() {
   return (
-    <section className="py-32 bg-[#09090b] relative overflow-hidden">
+    <section className="py-32 bg-transparent relative overflow-hidden">
       <div className="container mx-auto px-4 md:px-8 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

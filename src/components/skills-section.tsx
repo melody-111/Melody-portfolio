@@ -33,23 +33,11 @@ const SKILL_CATEGORIES = [
       { name: "System Design", icon: <ShieldCheck /> },
     ]
   },
-  {
-    title: "Full-Stack Dev",
-    icon: <Code2 className="w-6 h-6 text-emerald-green" />,
-    skills: [
-      { name: "Next.js", icon: <SiNextdotjs /> },
-      { name: "React", icon: <SiReact /> },
-      { name: "TypeScript", icon: <SiTypescript /> },
-      { name: "Tailwind", icon: <SiTailwindcss /> },
-      { name: "Node.js", icon: <SiNodedotjs /> },
-      { name: "MongoDB / Redis", icon: <SiRedis /> },
-    ]
-  }
 ];
 
 export function SkillsSection() {
   return (
-    <section id="skills" className="py-32 bg-[#0A0A0A] relative overflow-hidden">
+    <section id="skills" className="py-32 bg-transparent relative overflow-hidden">
       {/* Background Decor */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-tech-blue/5 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-tech-orange/5 rounded-full blur-[100px] pointer-events-none" />
@@ -70,7 +58,7 @@ export function SkillsSection() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {SKILL_CATEGORIES.map((category, idx) => (
             <motion.div
               key={category.title}

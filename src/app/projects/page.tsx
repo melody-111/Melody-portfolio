@@ -47,10 +47,10 @@ const ALL_PROJECTS = [
   },
   {
     id: 5,
-    title: "Ediosync Infrastructure",
-    description: "Next-generation platform designed to revolutionize educational syncing using cutting-edge AI and seamless cloud infrastructure.",
-    image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=2000",
-    tags: ["Next.js", "AWS", "MongoDB", "AI"],
+    title: "Edusync",
+    description: "A powerful screen-sharing platform designed for seamless, real-time collaboration and low-latency streaming.",
+    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=2000",
+    tags: ["Next.js", "WebRTC", "Socket.io", "AWS"],
     github: "https://github.com/melody-111",
     live: "#",
     year: "2024"

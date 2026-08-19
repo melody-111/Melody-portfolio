@@ -54,53 +54,53 @@
 }
 
 :root {
-  --background: #09090b;
-  --foreground: #ffffff;
-  --card: #09090b;
-  --card-foreground: #ffffff;
-  --popover: #09090b;
-  --popover-foreground: #ffffff;
-  --primary: #ffffff;
-  --primary-foreground: #09090b;
-  --secondary: #27272a;
-  --secondary-foreground: #ffffff;
-  --muted: #18181b;
+  --background: #0a0908; /* Very dark night */
+  --foreground: #f4f4f5;
+  --card: #14110f;
+  --card-foreground: #f4f4f5;
+  --popover: #14110f;
+  --popover-foreground: #f4f4f5;
+  --primary: #ffd166; /* Imperial Gold */
+  --primary-foreground: #0a0908;
+  --secondary: #780000; /* Deep Red */
+  --secondary-foreground: #f4f4f5;
+  --muted: #221a1d;
   --muted-foreground: #a1a1aa;
-  --accent: #27272a;
-  --accent-foreground: #ffffff;
+  --accent: #c1121f; /* Bright Red Accent */
+  --accent-foreground: #f4f4f5;
   --destructive: #7f1d1d;
   --destructive-foreground: #ffffff;
-  --border: #27272a;
-  --input: #27272a;
-  --ring: #ffffff;
+  --border: #3a0ca3; /* Keeping some contrast or use red border */
+  --input: #221a1d;
+  --ring: #ffd166;
   --radius: 0.5rem;
 }
 
 /* Custom Selection */
 ::selection {
-  background: #ffffff;
-  color: #09090b;
+  background: #ffd166;
+  color: #0a0908;
 }
 
 .dark {
-  --background: #0A0A0A;
-  --foreground: #FAFAFA;
-  --card: #121212;
-  --card-foreground: #FAFAFA;
-  --popover: #121212;
-  --popover-foreground: #FAFAFA;
-  --primary: #3B82F6;
-  --primary-foreground: #ffffff;
-  --secondary: #262626;
-  --secondary-foreground: #FAFAFA;
-  --muted: #262626;
-  --muted-foreground: #A1A1AA;
-  --accent: #262626;
-  --accent-foreground: #FAFAFA;
+  --background: #050404; /* Pitch black */
+  --foreground: #f4f4f5;
+  --card: #0f0b0b;
+  --card-foreground: #f4f4f5;
+  --popover: #0f0b0b;
+  --popover-foreground: #f4f4f5;
+  --primary: #ffd166; /* Imperial Gold */
+  --primary-foreground: #0a0908;
+  --secondary: #780000; /* Deep Red */
+  --secondary-foreground: #f4f4f5;
+  --muted: #1c1515;
+  --muted-foreground: #a1a1aa;
+  --accent: #c1121f; /* Bright Red Accent */
+  --accent-foreground: #f4f4f5;
   --destructive: #EF4444;
-  --border: #262626;
-  --input: #262626;
-  --ring: #3B82F6;
+  --border: #2b0b0b;
+  --input: #1c1515;
+  --ring: #ffd166;
 }
 
 @layer base {

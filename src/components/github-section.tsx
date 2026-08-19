@@ -6,7 +6,7 @@ import Image from "next/image";
 
 export function GithubSection() {
   return (
-    <section id="github" className="py-32 bg-bg-dark relative overflow-hidden">
+    <section id="github" className="py-32 bg-transparent relative overflow-hidden">
       <div className="container mx-auto px-4 md:px-8 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
