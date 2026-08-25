@@ -22,8 +22,8 @@ const dancingScript = Dancing_Script({
 });
 
 export const metadata: Metadata = {
-  title: "Sudhanshu Sonkar | DevOps & Cloud Engineer",
-  description: "Portfolio of Sudhanshu Sonkar - DevOps Engineer, Cloud Engineer, AI Automation Engineer, and Founder.",
+  title: "Sudhanshu Sonkar | DevOps & Cloud Engineer | 3D Storytelling Portfolio",
+  description: "Portfolio of Sudhanshu Sonkar - DevOps Engineer, Cloud Architect, AI Automation Engineer.",
 };
 
 export default function RootLayout({
@@ -37,11 +37,11 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${inter.variable} ${spaceGrotesk.variable} ${dancingScript.variable} h-full antialiased dark`}
     >
-      <body className="min-h-full flex flex-col font-sans bg-background text-foreground overflow-x-hidden selection:bg-neon-blue/30 selection:text-white">
+      <body className="min-h-full flex flex-col font-sans bg-[#070607] text-[#f4f4f5] overflow-x-hidden">
         <SmoothScrollProvider>
           <CustomCursor />
           <Navbar />
-          <main className="flex-grow">{children}</main>
+          <main className="flex-grow bg-transparent">{children}</main>
           <Footer />
         </SmoothScrollProvider>
       </body>

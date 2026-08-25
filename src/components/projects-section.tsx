@@ -1,15 +1,14 @@
 "use client";
 
-import { motion, useScroll, useTransform, useMotionValue, useMotionTemplate } from "framer-motion";
-import { useRef } from "react";
-import { ExternalLink } from "lucide-react";
+import { motion, useMotionValue, useMotionTemplate } from "framer-motion";
+import { ExternalLink, Sparkles } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 
 const PROJECTS = [
   {
     id: 1,
     title: "The Co-Pilot (Personal Jarvis)",
-    description: "An advanced autonomous personal AI that lives on my computer — listens to every command and performs any possible task locally, acting as my own personal Jarvis.",
+    description: "An advanced autonomous personal AI that lives locally on my machine — responds dynamically to spoken commands and handles system tasks seamlessly.",
     image: "https://images.unsplash.com/photo-1587440871875-191322ee64b0?auto=format&fit=crop&q=80&w=800",
     tags: ["Local LLM", "Python", "Voice AI", "Automation"],
     github: "https://github.com/melody-111",
@@ -19,7 +18,7 @@ const PROJECTS = [
   {
     id: 2,
     title: "AI Calling Agent",
-    description: "An autonomous conversational AI agent that makes and handles voice calls, books appointments, and responds dynamically to user intent in real-time.",
+    description: "An autonomous conversational voice AI agent that handles inbound/outbound calls, negotiates appointment bookings, and processes intent in real-time.",
     image: "https://images.unsplash.com/photo-1516110833967-0b5716ca1387?auto=format&fit=crop&q=80&w=800",
     tags: ["Voice AI", "Telephony", "NLP", "Python"],
     github: "https://github.com/melody-111",
@@ -28,8 +27,28 @@ const PROJECTS = [
   },
   {
     id: 3,
+    title: "DevOps Monitoring & Cloud Deployment Setup",
+    description: "Configured AWS cloud infrastructure, containerized microservices with Docker, and provisioned automated infrastructure using Terraform and Grafana telemetry.",
+    image: "/images/project_devops.jpg",
+    tags: ["AWS", "Docker", "Terraform", "Grafana"],
+    github: "https://github.com/melody-111",
+    live: "#",
+    year: "2025"
+  },
+  {
+    id: 4,
+    title: "AI Timetable Scheduler (SIH 2025)",
+    description: "Built a full-stack automated timetable scheduling engine for universities with conflict-resolution algorithms and MongoDB integration.",
+    image: "/images/project_timetable.jpg",
+    tags: ["React", "Node.js", "Express", "MongoDB"],
+    github: "https://github.com/melody-111",
+    live: "#",
+    year: "2025"
+  },
+  {
+    id: 5,
     title: "EduSync — E-Learning Platform",
-    description: "A full-featured E-Learning platform and mobile app with real-time classes, assignment tracking, and performance analytics for students and educators.",
+    description: "A comprehensive e-learning management platform with live virtual classrooms, real-time analytics, and role-based student/teacher access.",
     image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=800",
     tags: ["Next.js", "React Native", "AWS", "WebRTC"],
     github: "https://github.com/melody-111",
@@ -37,9 +56,9 @@ const PROJECTS = [
     year: "2025"
   },
   {
-    id: 4,
+    id: 6,
     title: "Musico",
-    description: "A sleek, high-performance music streaming application with personalized recommendations, offline caching, and a beautiful cinematic UI.",
+    description: "A sleek, high-performance web audio streaming application with offline caching, smooth animations, and curated playlists.",
     image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&q=80&w=800",
     tags: ["React", "Node.js", "Audio API", "UI/UX"],
     github: "https://github.com/melody-111",
@@ -47,19 +66,19 @@ const PROJECTS = [
     year: "2025"
   },
   {
-    id: 5,
+    id: 7,
     title: "YogSathi",
-    description: "A wellness website dedicated to yoga and mindfulness, featuring guided sessions, progress tracking, and a vibrant community.",
+    description: "A wellness and yoga web portal featuring interactive posture guidance, daily progress logs, and responsive community features.",
     image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&q=80&w=800",
-    tags: ["Next.js", "TypeScript", "Community"],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
     github: "https://github.com/melody-111",
     live: "https://yogsathi-2-0-frontend.vercel.app/",
     year: "2025"
   },
   {
-    id: 6,
-    title: "Suhani Enterprises",
-    description: "An enterprise-grade ERP and inventory management dashboard providing real-time analytics, stock management, and B2B operations at scale.",
+    id: 8,
+    title: "Suhani Enterprises ERP",
+    description: "An enterprise B2B inventory tracking and supply chain dashboard built for high-throughput transactional reporting.",
     image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800",
     tags: ["B2B", "Dashboard", "ERP", "React"],
     github: "https://github.com/melody-111",
@@ -67,9 +86,9 @@ const PROJECTS = [
     year: "2024"
   },
   {
-    id: 7,
+    id: 9,
     title: "Autonomous (AIVA)",
-    description: "An autonomous agentic workflow system designed to handle complex, multi-step business tasks without human intervention.",
+    description: "An agentic AI workflow execution framework that automates complex multi-step research and data gathering tasks.",
     image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&q=80&w=800",
     tags: ["Agentic AI", "Workflow", "Python", "Enterprise"],
     github: "https://github.com/melody-111",
@@ -77,37 +96,36 @@ const PROJECTS = [
     year: "2024"
   },
   {
-    id: 8,
-    title: "Personal Meeting Scheduler",
-    description: "An automated calendar tool that syncs across platforms, handles timezone conversions, and uses AI to negotiate meeting times autonomously.",
-    image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80&w=800",
-    tags: ["Calendar API", "AI", "Node.js", "Productivity"],
-    github: "https://github.com/melody-111",
-    live: "#",
-    year: "2024"
-  },
-  {
-    id: 9,
-    title: "Tre Cab",
-    description: "A modern, scalable cab booking service with real-time GPS tracking, dynamic pricing algorithms, and seamless rider/driver experience.",
-    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=800",
-    tags: ["React Native", "Maps API", "Node.js", "Real-time"],
-    github: "https://github.com/melody-111",
-    live: "#",
-    year: "2024"
-  },
-  {
     id: 10,
+    title: "Personal Meeting Scheduler",
+    description: "An automated calendar assistant syncing Google & Outlook calendars with intelligent slot negotiation algorithms.",
+    image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&q=80&w=800",
+    tags: ["Calendar API", "AI", "Node.js"],
+    github: "https://github.com/melody-111",
+    live: "#",
+    year: "2024"
+  },
+  {
+    id: 11,
+    title: "Tre Cab Booking",
+    description: "A real-time ride hailing web app prototype featuring live geolocation mapping and dynamic driver matching.",
+    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&q=80&w=800",
+    tags: ["React", "Maps API", "Node.js"],
+    github: "https://github.com/melody-111",
+    live: "#",
+    year: "2024"
+  },
+  {
+    id: 12,
     title: "Automated Lead Generator",
-    description: "An intelligent system that scrapes, qualifies, and engages potential B2B leads automatically using data pipelines and personalized AI outreach.",
+    description: "An automated web intelligence pipeline that extracts, verifies, and scores enterprise leads with AI enrichment.",
     image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&q=80&w=800",
-    tags: ["Scraping", "AI Outreach", "Python", "CRM"],
+    tags: ["Scraping", "AI Outreach", "Python"],
     github: "https://github.com/melody-111",
     live: "#",
     year: "2023"
   }
 ];
-
 
 function ProjectCard({ project, index }: { project: any; index: number }) {
   const mouseX = useMotionValue(0);
@@ -124,9 +142,9 @@ function ProjectCard({ project, index }: { project: any; index: number }) {
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.1 }}
+      transition={{ delay: (index % 4) * 0.1 }}
       onMouseMove={handleMouseMove}
-      className="group relative bg-[#050505] border border-[#27272a] rounded-2xl overflow-hidden hover:border-transparent transition-colors"
+      className="group relative bg-black/60 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden hover:border-[#ffd166]/50 transition-all duration-500 shadow-xl"
     >
       <motion.div
         className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition duration-300 group-hover:opacity-100 z-20"
@@ -134,44 +152,63 @@ function ProjectCard({ project, index }: { project: any; index: number }) {
           background: useMotionTemplate`
             radial-gradient(
               650px circle at ${mouseX}px ${mouseY}px,
-              rgba(34, 211, 238, 0.4),
+              rgba(255, 209, 102, 0.18),
               transparent 80%
             )
           `,
         }}
       />
-      {/* Compact Image */}
+      {/* Image Header */}
       <div className="relative w-full h-48 overflow-hidden bg-black z-10">
-        <div className="absolute inset-0 bg-black/40 group-hover:bg-black/10 transition-colors duration-500 z-10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10 opacity-80" />
         <img 
           src={project.image} 
           alt={project.title}
-          className="w-full h-full object-cover filter grayscale group-hover:grayscale-0 transform group-hover:scale-105 transition-all duration-700"
+          className="w-full h-full object-cover filter brightness-90 group-hover:scale-105 transition-all duration-700"
         />
         
-        {/* Overlay Links */}
-        <div className="absolute inset-0 z-20 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <a href={project.github} className="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center hover:scale-110 transition-transform">
-            <FaGithub className="w-5 h-5" />
-          </a>
-          <a href={project.live} className="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center hover:scale-110 transition-transform">
-            <ExternalLink className="w-5 h-5" />
-          </a>
+        {/* Action Button Badges */}
+        <div className="absolute top-3 right-3 z-20 flex items-center gap-2">
+          {project.github && (
+            <a 
+              href={project.github} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="w-9 h-9 bg-black/70 backdrop-blur-md border border-white/20 text-white rounded-full flex items-center justify-center hover:bg-[#ffd166] hover:text-black transition-colors"
+            >
+              <FaGithub className="w-4 h-4" />
+            </a>
+          )}
+          {project.live && project.live !== "#" && (
+            <a 
+              href={project.live} 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="w-9 h-9 bg-black/70 backdrop-blur-md border border-white/20 text-white rounded-full flex items-center justify-center hover:bg-[#ffd166] hover:text-black transition-colors"
+            >
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          )}
+        </div>
+
+        <div className="absolute bottom-3 left-4 z-20">
+          <span className="text-[10px] font-mono font-bold text-[#ffd166] uppercase tracking-wider bg-black/60 px-2.5 py-1 rounded-md border border-[#ffd166]/30">
+            {project.year}
+          </span>
         </div>
       </div>
 
-      {/* Content */}
-      <div className="p-6 relative z-10 bg-[#050505] rounded-b-2xl">
-        <div className="flex justify-between items-start mb-3">
-          <h3 className="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">{project.title}</h3>
-          <span className="text-[10px] font-mono text-gray-500 uppercase tracking-widest">{project.year}</span>
-        </div>
-        <p className="text-gray-400 text-sm mb-6 leading-relaxed line-clamp-2">
+      {/* Content Body */}
+      <div className="p-6 relative z-10 bg-black/40 rounded-b-2xl">
+        <h3 className="text-xl font-bold text-white group-hover:text-[#ffd166] transition-colors mb-2">
+          {project.title}
+        </h3>
+        <p className="text-[#a1a1aa] text-xs leading-relaxed mb-5 line-clamp-2">
           {project.description}
         </p>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5">
           {project.tags.map((tag: string) => (
-            <span key={tag} className="px-2 py-1 bg-black border border-[#27272a] text-[10px] font-mono text-gray-300 rounded-full">
+            <span key={tag} className="px-2.5 py-1 bg-white/5 border border-white/10 text-[10px] font-mono text-white/80 rounded-full">
               {tag}
             </span>
           ))}
@@ -183,33 +220,33 @@ function ProjectCard({ project, index }: { project: any; index: number }) {
 
 export function ProjectsSection() {
   return (
-    <section id="projects" className="bg-transparent text-white relative">
-      <div className="container mx-auto px-4 md:px-8 py-24">
+    <section id="projects" className="bg-transparent text-white relative py-28">
+      <div className="container mx-auto px-4 md:px-8">
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mb-12 flex justify-between items-end border-b border-[#27272a] pb-6"
+          className="mb-14 flex flex-col md:flex-row justify-between items-start md:items-end border-b border-white/10 pb-6 gap-4"
         >
-          <h2 className="text-5xl md:text-7xl font-heading font-black tracking-tighter uppercase leading-[0.85]">
-            Selected <span className="text-[#a1a1aa]">Works</span>
-          </h2>
-          <a href="/projects" className="text-sm font-mono text-gray-400 hover:text-white uppercase tracking-widest hidden md:block">
-            View Archive →
+          <div>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 border border-[#ffd166]/30 text-[#ffd166] text-xs font-mono mb-3">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Gate V · The Forge of Creations</span>
+            </div>
+            <h2 className="text-4xl md:text-6xl font-heading font-black tracking-tighter uppercase leading-[0.9]">
+              Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ffd166] via-amber-200 to-[#ff758f]">Projects</span>
+            </h2>
+          </div>
+          <a href="/projects" className="text-xs font-mono text-[#ffd166] hover:text-white uppercase tracking-widest bg-black/50 px-4 py-2 rounded-full border border-white/10">
+            View All Archives →
           </a>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {PROJECTS.map((project, idx) => (
             <ProjectCard key={project.id} project={project} index={idx} />
           ))}
-        </div>
-        
-        <div className="mt-8 text-center md:hidden">
-          <a href="/projects" className="text-sm font-mono text-gray-400 hover:text-white uppercase tracking-widest">
-            View Archive →
-          </a>
         </div>
       </div>
     </section>
